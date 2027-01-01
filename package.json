@@ -1,0 +1,53 @@
+{
+  "name": "mcp-http-gateway",
+  "version": "1.0.0",
+  "description": "Zero-dependency stdio-to-Streamable-HTTP gateway for MCP servers with lazy startup, single-flight handshake replay, idle auto-sleep, and local security hardening.",
+  "type": "module",
+  "main": "./src/gateway.mjs",
+  "exports": {
+    ".": "./src/gateway.mjs",
+    "./security": "./src/security.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "bin": {
+    "mcp-http-gateway": "./bin/mcp-http-gateway.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/mcp-http-gateway.mjs",
+    "test": "node --test tests/security.test.mjs tests/gateway.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "author": "SuperEric <supereric918@gmail.com>",
+  "homepage": "https://github.com/supereric918/mcp-http-gateway#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supereric918/mcp-http-gateway.git"
+  },
+  "bugs": {
+    "url": "https://github.com/supereric918/mcp-http-gateway/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "stdio",
+    "streamable-http",
+    "http-gateway",
+    "proxy",
+    "sse",
+    "json-rpc",
+    "zero-dependency",
+    "claude-desktop",
+    "cursor",
+    "opencode"
+  ]
+}

@@ -1,0 +1,24 @@
+# mcp-http-gateway
+
+> Zero-dependency Node.js gateway turning any local `stdio` MCP server into a shared, hardened, lazy-booting Streamable HTTP endpoint that sleeps back to 0 MB child RAM.
+
+## Problem Solved
+Running multiple AI clients (Claude Desktop, Claude Code, Cursor, VS Code, OpenCode, Antigravity) against local `stdio` MCP servers forces duplicated configuration, spawns redundant always-on subprocess trees eating gigabytes of RAM, and fails inside sandboxed desktop clients (`exit 127/126`). `mcp-http-gateway` consolidates any `stdio` MCP server behind one local `127.0.0.1` Streamable HTTP endpoint.
+
+## Key Facts
+- License: MIT
+- Runtime dependencies: 0 (pure Node.js >=20 ESM using `node:*` built-ins only)
+- Performance: 23 ms median cold wake on local mock stdio server; 0.3 ms warm RPC; 0 MB child RAM when idle
+- Single-flight initialization handshake caching so multiple clients safely share one child process
+- Clean process-group reaping (`SIGTERM` -> grace -> `SIGKILL`) after `--idle-sec`
+- Security built in: strict `127.0.0.1` binding, DNS rebinding `Host` guard, CSRF `Origin` validation, redacted spawn logs, optional SHA-256 + `crypto.timingSafeEqual` Bearer auth
+
+## Quick Start
+```bash
+npx -y github:supereric918/mcp-http-gateway --port 3427 --idle-sec 300 -- npx -y @modelcontextprotocol/server-memory
+```
+
+## Key Files
+- [README (EN)](https://github.com/supereric918/mcp-http-gateway/blob/main/README.md)
+- [README (ZH)](https://github.com/supereric918/mcp-http-gateway/blob/main/README.zh-CN.md)
+- [Security Policy](https://github.com/supereric918/mcp-http-gateway/blob/main/SECURITY.md)
