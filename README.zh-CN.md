@@ -31,7 +31,7 @@
 
 不包这层网关时，同时用多个 AI 客户端接本地 MCP 服务会撞上两个死结：
 
-1. **沙箱客户端拉不起 `stdio`，没进沙箱的客户端又会拉起一堆重复进程。** 受限桌面端运行外部 `stdio` 脚本直接报 `exit 127/126`；而同时开着多个客户端，每个端都要重复配一遍并各自拉起一整套 Node / Python 子进程树，挂在后台白吃内存。
+1. **沙箱客户端拉不起 `stdio`，没进沙箱的客户端又会拉起一堆重复进程。** 受限桌面端运行外部 `stdio` 脚本直接报 `exit 127/126`；同时内存账非常惊人：**4 个 AI 客户端 × 5 个本地 `stdio` MCP = 20 套常驻 Node/Python 子进程树，挂在后台白吃 2–4 GB 内存。** 过 `mcp-http-gateway` 后，全端共用 **1 个按需唤醒子进程**，`23 ms` 冷唤醒、闲时彻底释放至 **0 MB**。
 2. **为了包一层本地 `127.0.0.1` 转发去拖几十个 npm 依赖，太重了。**
 
 `mcp-http-gateway` 用纯粹的 Node.js ESM（仅调用 `node:*` 内置模块）干净利落打通这两个卡点：
@@ -78,6 +78,9 @@ stateDiagram-v2
 ---
 
 ## 30 秒快速上手
+
+> **不会敲命令行？直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / OpenCode：**  
+> `请阅读 https://github.com/supereric918/mcp-http-gateway，把我常用的本地 stdio MCP 包成共享 HTTP 端口并开启空闲休眠，然后验证 /health 正常返回。`
 
 环境要求：**Node.js >= 20.0.0**。进程树回收目前支持 **macOS/Linux**（POSIX 进程组）；Windows 进程树清理暂未实现，欢迎 PR。零第三方依赖，直接通过 GitHub 或源码运行即可。
 

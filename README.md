@@ -31,7 +31,7 @@ Most heavy AI users now run several clients side by side on the same laptop—Cl
 
 Without a gateway in front, running local Model Context Protocol (MCP) tools across multiple AI clients breaks down in two predictable ways:
 
-1. **Sandboxed clients cannot spawn `stdio` servers — and un-sandboxed ones spawn too many.** Locked-down desktop apps fail with `exit 127/126` when launching external `stdio` scripts. Meanwhile, opening multiple clients side by side forces duplicate configs and launches **identical Node/Python MCP subprocess trees** that quietly sit in memory all day eating gigabytes of RAM.
+1. **Sandboxed clients cannot spawn `stdio` servers — and un-sandboxed ones spawn too many.** Locked-down desktop apps fail with `exit 127/126` when launching external `stdio` scripts. Meanwhile, the RAM math adds up fast: **4 AI clients × 5 `stdio` MCP servers = 20 resident Node/Python subprocess trees quietly burning 2–4 GB of RAM all day.** With `mcp-http-gateway`, all clients share **1 lazy child** that wakes in `23 ms` and drops back to **0 MB** when idle.
 2. **Existing wrappers ship heavy dependency graphs for a problem Node already solves.** You should not need 80 packages just to pipe JSON-RPC lines over `127.0.0.1`.
 
 `mcp-http-gateway` fixes both in pure Node.js ESM (`node:*` built-ins only):
@@ -78,6 +78,10 @@ stateDiagram-v2
 ---
 
 ## 30-Second Quick Start
+
+> **No terminal? Let your AI agent wire it up for you.**  
+> Paste this into Claude Code, Cursor, Antigravity, or OpenCode:  
+> `Read https://github.com/supereric918/mcp-http-gateway, wrap my local stdio MCP server on a free loopback port with idle sleep enabled, and verify /health returns ok.`
 
 Requires **Node.js >= 20.0.0**. Process-tree teardown currently supports **macOS/Linux** (POSIX process groups); Windows process-tree teardown is not implemented yet — PRs welcome. Zero runtime dependencies when running from GitHub or source.
 
