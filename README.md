@@ -81,7 +81,7 @@ stateDiagram-v2
 
 Requires **Node.js >= 20.0.0**. Process-tree teardown currently supports **macOS/Linux** (POSIX process groups); Windows process-tree teardown is not implemented yet — PRs welcome. Zero runtime dependencies when running from GitHub or source.
 
-> **Install status:** One-line `npx -y github:supereric918/mcp-http-gateway` will be verified once the repository is pushed. A scoped npm release (`@supereric918/mcp-http-gateway`) is planned (bare `mcp-http-gateway` is already taken on npmjs).
+> **Package status:** Run directly from GitHub via `npx -y github:supereric918/mcp-http-gateway`. A scoped npm release (`@supereric918/mcp-http-gateway`) is planned (bare `mcp-http-gateway` is already taken on npmjs).
 
 ```bash
 # Wrap the official MCP Memory server on port 3427 (sleeps after 15 min idle)

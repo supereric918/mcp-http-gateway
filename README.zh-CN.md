@@ -81,7 +81,7 @@ stateDiagram-v2
 
 环境要求：**Node.js >= 20.0.0**。进程树回收目前支持 **macOS/Linux**（POSIX 进程组）；Windows 进程树清理暂未实现，欢迎 PR。零第三方依赖，直接通过 GitHub 或源码运行即可。
 
-> **安装说明**：一行命令 `npx -y github:supereric918/mcp-http-gateway` 将在仓库推送后实测验证；后续计划发布至 npm 作用域包 `@supereric918/mcp-http-gateway`（无作用域的 `mcp-http-gateway` 已被 npmjs 占用）。
+> **安装说明**：可直接通过 GitHub 一行命令 `npx -y github:supereric918/mcp-http-gateway` 运行；后续计划发布至 npm 作用域包 `@supereric918/mcp-http-gateway`（无作用域的 `mcp-http-gateway` 已被 npmjs 占用）。
 
 ```bash
 # 把官方 MCP Memory 服务包在 3427 端口（默认空闲 15 分钟自动休眠）
@@ -265,6 +265,18 @@ Claude Desktop 本地配置文件原生只拉起 `stdio` 服务；配合 `mcp-re
 | `--max-body-bytes <bytes>` | — | `8388608` | HTTP POST 最大请求体字节数（严格按 UTF-8 字节计数，默认 8 MiB） |
 | `-h, --help` | — | — | 打印帮助信息并退出 |
 | `-v, --version` | — | — | 打印版本号并退出 |
+
+---
+
+## HTTP 端点
+
+| 方法 | 路径 | 鉴权 | 行为 |
+| --- | --- | --- | --- |
+| `POST` | `/mcp`、`/` | 可选 Bearer | 转发 JSON-RPC 消息或批量数组；返回 JSON、SSE 或 `202` |
+| `GET` | `/mcp`、`/` | 可选 Bearer | `405 Method Not Allowed`（无状态网关，不主动推送） |
+| `DELETE` | `/mcp`、`/` | 可选 Bearer | `200 OK`（确认会话终止） |
+| `OPTIONS` | 任意路径 | 跳过（预检） | 已放行 `Origin` 返回 `204 No Content` |
+| `GET` | `/health`、`/healthz` | 无（受 Host/Origin 防护） | 返回运行时长、子进程状态、PID、空闲倒计时与活跃请求数 |
 
 ---
 
