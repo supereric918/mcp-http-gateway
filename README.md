@@ -357,7 +357,7 @@ Yes—`mcp-http-gateway` binds strictly to `127.0.0.1`, validates `Host` against
 
 ---
 
-## SuperEric · 赛博大表哥 (supereric918) Open-Source Series
+## Eric's Open-Source Series (赛博大表哥 · @supereric918)
 
 ### Wave 1 — Live Now
 
@@ -375,7 +375,7 @@ Yes—`mcp-http-gateway` binds strictly to `127.0.0.1`, validates `Host` against
 - **`camera-tuner`** — Lightweight macOS menu-bar UVC camera color & natural-skin tuner
 - **`quota-widget`** — Native macOS widget tracking remaining AI subscription quotas
 
-**[Follow SuperEric · 赛博大表哥 (@supereric918)](https://github.com/supereric918)** on GitHub to catch the next drop.
+**[Follow Eric · 赛博大表哥 (@supereric918)](https://github.com/supereric918)** on GitHub to catch the next drop.
 
 ---
 
@@ -387,6 +387,6 @@ Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) (inbound = outb
 
 <div align="center">
 
-Built by **SuperEric · 赛博大表哥** ([supereric918](https://github.com/supereric918) · `supereric918@gmail.com`) · MIT License
+Built by **Eric (赛博大表哥)** ([@supereric918](https://github.com/supereric918) · `supereric918@gmail.com`) · MIT License
 
 </div>
