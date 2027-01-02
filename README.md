@@ -83,6 +83,9 @@ stateDiagram-v2
 > Paste this into Claude Code, Cursor, Antigravity, or OpenCode:  
 > `Read https://github.com/supereric918/mcp-http-gateway, wrap my local stdio MCP server on a free loopback port with idle sleep enabled, and verify /health returns ok.`
 
+> **Try this right after installing (see lazy wake & 0 MB sleep live):**  
+> Ask your agent: `Point both my Claude Code and Cursor configs to this local gateway URL, then query /health so I can see the child state and idle sleep countdown.` Multiple clients share one endpoint, and idle children drop cleanly to 0 MB RAM.
+
 Requires **Node.js >= 20.0.0**. Process-tree teardown currently supports **macOS/Linux** (POSIX process groups); Windows process-tree teardown is not implemented yet — PRs welcome. Zero runtime dependencies when running from GitHub or source.
 
 > **Package status:** Run directly from GitHub via `npx -y github:supereric918/mcp-http-gateway`. A scoped npm release (`@supereric918/mcp-http-gateway`) is planned (bare `mcp-http-gateway` is already taken on npmjs).

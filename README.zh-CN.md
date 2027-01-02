@@ -82,6 +82,9 @@ stateDiagram-v2
 > **不会敲命令行？直接把下面这句话发给你的 Claude Code / Cursor / Antigravity / OpenCode：**  
 > `请阅读 https://github.com/supereric918/mcp-http-gateway，把我常用的本地 stdio MCP 包成共享 HTTP 端口并开启空闲休眠，然后验证 /health 正常返回。`
 
+> **装完立刻试这 1 句话（直观感受 0 MB 休眠与秒醒）：**  
+> 让 AI 执行完后问它：`把我现在打开的 Claude Code 和 Cursor 都切到这个本地网关地址，然后查一次 /health 给我看子进程状态和空闲回收倒计时` —— 多端共用 1 个地址，不用时子进程彻底退出释放内存。
+
 环境要求：**Node.js >= 20.0.0**。进程树回收目前支持 **macOS/Linux**（POSIX 进程组）；Windows 进程树清理暂未实现，欢迎 PR。零第三方依赖，直接通过 GitHub 或源码运行即可。
 
 > **安装说明**：可直接通过 GitHub 一行命令 `npx -y github:supereric918/mcp-http-gateway` 运行；后续计划发布至 npm 作用域包 `@supereric918/mcp-http-gateway`（无作用域的 `mcp-http-gateway` 已被 npmjs 占用）。
