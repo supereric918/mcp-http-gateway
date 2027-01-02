@@ -6,6 +6,7 @@
 Running multiple AI clients (Claude Desktop, Claude Code, Cursor, VS Code, OpenCode, Antigravity) against local `stdio` MCP servers forces duplicated configuration, spawns redundant always-on subprocess trees eating gigabytes of RAM, and fails inside sandboxed desktop clients (`exit 127/126`). `mcp-http-gateway` consolidates any `stdio` MCP server behind one local `127.0.0.1` Streamable HTTP endpoint.
 
 ## Key Facts
+- Author: SuperEric · 赛博大表哥 (https://github.com/supereric918)
 - License: MIT
 - Runtime dependencies: 0 (pure Node.js >=20 ESM using `node:*` built-ins only)
 - Performance: 23 ms median cold wake on local mock stdio server; 0.3 ms warm RPC; 0 MB child RAM when idle

@@ -356,7 +356,7 @@ await gateway.close();
 
 ---
 
-## 2026–2027 实战开源连载
+## 赛博大表哥（supereric918）开源系列
 
 ### Wave 1 — 已发布
 
@@ -374,7 +374,7 @@ await gateway.close();
 - **`camera-tuner`** — 姐妹友好的 macOS 外接 USB 摄像头调色与自然气色预设小工具
 - **`quota-widget`** — 原生 macOS AI 订阅剩余额度小组件
 
-**[关注 @supereric918](https://github.com/supereric918)**，第一时间拿到下一弹更新通知。
+**[关注赛博大表哥（@supereric918）](https://github.com/supereric918)**（全网同名），第一时间拿到下一弹更新通知。
 
 ---
 
