@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](README.md) | **简体中文**
+[English](README.md) &nbsp;|&nbsp; **简体中文**
 
 # `mcp-http-gateway` · MCP 中枢
 
@@ -362,11 +362,11 @@ await gateway.close();
 
 | 仓库 | 中文名与定位 | 协议 |
 |---|---|---|
-| [`nomos`](https://github.com/supereric918/nomos) | **约法** · 给 Agent 的 ~9 KB 运行协议：8 条红线、CTO 叫停门与自动建档 | `MIT` |
-| [`amber`](https://github.com/supereric918/amber) | **琥珀** · 多 Agent 共享记忆与资产中枢（PostgreSQL + pgvector），数据库层防篡改 | `AGPL-3.0 + Commercial` |
-| **[`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway)** | **MCP 中枢** · 零依赖 `stdio` → Streamable HTTP 共享网关，按需唤醒、闲时 0 MB 休眠 *（当前项目）* | `MIT` |
-| [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | **一稿过** · AI 写 HTML 演示稿导出 16:9 满版离线 PDF + 版式体检 + 字体裁剪 | `MIT` |
-| [`visual-qa`](https://github.com/supereric918/visual-qa) | **眼见为实** · ~2.5 秒出 4 视口拼图 + 9 项 DOM/光学验收，防 AI 盲交 | `MIT` |
+| [`nomos`](https://github.com/supereric918/nomos/blob/main/README.zh-CN.md) | **约法** · 给 Agent 的 ~9 KB 运行协议：8 条红线、CTO 叫停门与自动建档 | `MIT` |
+| [`amber`](https://github.com/supereric918/amber/blob/main/README.zh-CN.md) | **琥珀** · 多 Agent 共享记忆与资产中枢（PostgreSQL 17 + pgvector），数据库层防篡改 | `AGPL-3.0 + Commercial` |
+| **[`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway/blob/main/README.zh-CN.md)** | **MCP 中枢** · 零依赖 `stdio` → Streamable HTTP 共享网关，按需唤醒、闲时 0 MB 休眠 *（当前项目）* | `MIT` |
+| [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf/blob/main/README.zh-CN.md) | **一稿过** · AI 写 HTML 演示稿导出 16:9 满版离线 PDF + 版式体检 + 字体裁剪 | `MIT` |
+| [`visual-qa`](https://github.com/supereric918/visual-qa/blob/main/README.zh-CN.md) | **眼见为实** · ~2.5 秒出 4 视口拼图 + 9 项 DOM/光学验收，防 AI 盲交 | `MIT` |
 
 ### 下一站预告（Coming Next）
 
@@ -386,6 +386,6 @@ await gateway.close();
 
 <div align="center">
 
-作者：**SuperEric · 赛博大表哥**（[supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）· MIT 协议
+作者：**赛博大表哥 · SuperEric**（[supereric918](https://github.com/supereric918) · `supereric918@gmail.com`）· MIT 协议
 
 </div>

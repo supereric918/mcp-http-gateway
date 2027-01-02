@@ -1,6 +1,6 @@
 <div align="center">
 
-**English** | [简体中文](README.zh-CN.md)
+**English** &nbsp;|&nbsp; **[👉 简体中文文档 (Chinese)](README.zh-CN.md)**
 
 # `mcp-http-gateway`
 
@@ -364,7 +364,7 @@ Yes—`mcp-http-gateway` binds strictly to `127.0.0.1`, validates `Host` against
 | Repository | What It Does | License |
 |---|---|---|
 | [`nomos`](https://github.com/supereric918/nomos) | ~9 KB agent-native operating protocol: 8 red lines, CTO stop gate & self-built user profile | `MIT` |
-| [`amber`](https://github.com/supereric918/amber) | Multi-agent shared memory & registry MCP server (PostgreSQL + pgvector) with DB-enforced tamper resistance | `AGPL-3.0 + Commercial` |
+| [`amber`](https://github.com/supereric918/amber) | Multi-agent shared memory & registry MCP server (PostgreSQL 17 + pgvector) with DB-enforced tamper resistance | `AGPL-3.0 + Commercial` |
 | **[`mcp-http-gateway`](https://github.com/supereric918/mcp-http-gateway)** | Zero-dependency `stdio` → Streamable HTTP MCP gateway with **lazy wake + idle sleep to 0 MB child RAM** *(this repo)* | `MIT` |
 | [`html-deck-to-pdf`](https://github.com/supereric918/html-deck-to-pdf) | Exact 16:9 HTML slide decks to offline PDFs with Poppler layout lint & font subsetting | `MIT` |
 | [`visual-qa`](https://github.com/supereric918/visual-qa) | 4-viewport visual QA contact sheet & 9 deterministic DOM/optical checks in ~2.5s warm | `MIT` |
